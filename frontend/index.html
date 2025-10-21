@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💝 Donation Tracker</h1>
+            <div class="total-display">
+                <h2>Total Raised: $<span id="totalAmount">0.00</span></h2>
+            </div>
+        </header>
+
+        <main>
+            <section class="donation-form">
+                <h3>Make a Donation</h3>
+                <form id="donationForm">
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="amount">Amount ($):</label>
+                        <input type="number" id="amount" name="amount" step="0.01" min="0.01" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="message">Message (optional):</label>
+                        <textarea id="message" name="message" rows="3"></textarea>
+                    </div>
+                    
+                    <button type="submit">Donate</button>
+                </form>
+            </section>
+
+            <section class="donations-list">
+                <h3>Recent Donations</h3>
+                <div id="loadingMessage">Loading donations...</div>
+                <table id="donationsTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Amount</th>
+                            <th>Message</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="donationsTableBody">
+                        <!-- Donations will be populated here -->
+                    </tbody>
+                </table>
+                <div id="noDonationsMessage" class="hidden">
+                    No donations yet. Be the first to donate!
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
